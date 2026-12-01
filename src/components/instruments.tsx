@@ -146,16 +146,16 @@ function JudgmentBars() {
 
 const CARDS = [
   {
-    name: "Slop Index",
+    name: "Slop cost",
     band: "var(--s5)",
-    lead: "What plausible-looking work costs you after it merges.",
-    body: "Computed from what gets rewritten, what drags review, what compounds as complexity, and what nobody can account for three weeks later. Priced, so it can be argued about in a budget meeting rather than a retro.",
+    lead: "The cost of keeping AI output.",
+    body: "In dollars of rework, review time and added complexity, plus the changes nobody can account for three weeks later. Priced, so it can be argued about in a budget meeting rather than a retro.",
     chart: <SlopMeter />,
   },
   {
-    name: "Judgment Rate",
+    name: "Judgment and taste",
     band: "var(--t3)",
-    lead: "Where a person changed the direction rather than the syntax.",
+    lead: "The redirections, rejections and design calls only people make.",
     body: "Read from the work itself: the rejections, the redirections, the designs that were thrown away before they cost anything. It is the only one of our numbers that goes up when people think harder, and it cannot be gamed by producing more.",
     chart: <JudgmentBars />,
   },
@@ -167,8 +167,8 @@ export function Instruments() {
       <section id="instruments" className="mx-auto max-w-[var(--maxw)] px-6 py-24">
       <SectionHead
           width="wide"
-          title={<>We answer the right questions.</>}
-          lead={<>Beyond whether AI is paying off, the agents measure what dashboards can&apos;t see: what AI-written work costs after it merges, and where a person&apos;s judgment still decides the outcome.</>}
+          title={<>Behold also measures what competitors miss.</>}
+          lead={<>AI inflates activity metrics: lines, pull requests, acceptance rate and token spend all rise when AI writes the code, whether or not more ships. So Behold measures outcomes, and what people add on top of AI. Two of those measures are below.</>}
         />
 
       <div className="mt-12 grid items-stretch gap-5 lg:grid-cols-2">

@@ -35,8 +35,8 @@ export function Footer() {
           <div>
             <Wordmark tone="white" />
             <p className="mt-4 max-w-xs text-[13.5px] leading-relaxed text-white/45">
-              Carnegie Mellon researchers building AI agents that tell engineering leaders
-              what&apos;s actually working, backed by causal science.
+              Carnegie Mellon researchers building the control layer for AI spend in software
+              factories, backed by causal science.
             </p>
           </div>
 

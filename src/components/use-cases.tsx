@@ -26,8 +26,8 @@ const S = { w: 20, h: 20, viewBox: "0 0 24 24", fill: "none", strokeWidth: 1.7 }
 
 const CASES: Case[] = [
   {
-    t: "Align AI Spend With What Matters",
-    d: "See exactly how AI and engineering effort maps to the initiatives you care about, so leaders can confirm investment is flowing to the highest-priority work, not just the loudest.",
+    t: "See Which AI Spend Pays Off",
+    d: "Tie every AI dollar to the work it bought and what that work cost to keep, by team, tool and model, and see where to move the budget.",
     band: "var(--t1)",
     icon: (
       <>
@@ -38,8 +38,8 @@ const CASES: Case[] = [
     ),
   },
   {
-    t: "Show the Real ROI of AI",
-    d: "Tie AI costs and engineering activity directly to shipped outcomes. Know what your AI adoption is actually delivering, and whether it's genuinely accelerating how fast you ship.",
+    t: "Check Whether a Mandate Worked",
+    d: "Separate the output a rollout caused from what newer models would have delivered anyway, and see what it cost in review time and quality.",
     band: "var(--t3)",
     icon: (
       <>
@@ -49,8 +49,8 @@ const CASES: Case[] = [
     ),
   },
   {
-    t: "Build a Smarter Metrics Practice",
-    d: "Design flexible metrics spanning delivery, investment, and day-to-day workflows, with AI that reads the data for you and highlights what deserves attention next.",
+    t: "Find the Real Bottleneck",
+    d: "Faster developers only make a faster company if work flows through the whole system. Find where work waits, whether at review, QA or release, and what would clear it.",
     band: "var(--t2)",
     icon: (
       <>
@@ -59,8 +59,8 @@ const CASES: Case[] = [
     ),
   },
   {
-    t: "Elevate How Teams Use AI",
-    d: "See how engineers actually prompt, iterate, and weave AI into the development lifecycle. Spot the patterns and habits that reliably lead to better results, and spread them across teams.",
+    t: "Catch the Cleanup Bill Early",
+    d: "A first-month speedup can be paid back in rework and complexity by month three. Track the cost of keeping AI output, and set a complexity budget in CI before it compounds.",
     band: "var(--t5)",
     icon: (
       <>
@@ -72,8 +72,8 @@ const CASES: Case[] = [
     ),
   },
   {
-    t: "Remove Friction From Developer Workflows",
-    d: "Capture structured feedback from your engineers to pinpoint what's slowing them down, then act on it to lift productivity and satisfaction.",
+    t: "Test Advice Before You Act",
+    d: "More tokens, more people, or something else? Behold compares teams already in your data, then sets up an experiment with a matched holdout so you can check before you commit.",
     band: "var(--t4)",
     icon: (
       <>
@@ -85,8 +85,8 @@ const CASES: Case[] = [
     ),
   },
   {
-    t: "Simplify Compliance and Financial Reporting",
-    d: "Replace manual time tracking with automated, audit-ready reports for software capitalization and R&D tax credits.",
+    t: "Set Budgets and Route the Work",
+    d: "Spend limits and guardrails per team, and each task sent to the right agent, model or person, with the quality bar checked on your own work.",
     band: "var(--t1)",
     icon: (
       <>

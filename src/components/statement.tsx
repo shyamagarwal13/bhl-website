@@ -18,9 +18,9 @@ import { useEffect, useRef, useState } from "react";
  * Google's DORA (as cited in our own 2x mandate paper) if it is ever challenged.
  */
 const LEAD =
-  "AI adoption in SDLC workflows is near-universal, but most organizations have no way to study how it is impacting their software.";
+  "Every company is racing to become a software factory, and each one is trying something different. Most of it runs on hype and gut feel.";
 const BODY =
-  "That gap is not a tooling problem. Every organization has different constraints, and no single metric can tell you how yours is performing. It takes causal analysis, run on your own data and re-run as tools and models change. We have spent more than a decade doing this science by hand. Behold's agents do it for every team.";
+  "Almost none of it has been studied carefully, and by the time a company sees what went wrong, it is too late. Every organization has different constraints, so no single metric can tell you how yours is performing. It takes causal analysis, run on your own data and re-run as tools and models change. We have spent more than a decade doing this science by hand. Behold's agents do it for every team.";
 
 const WORDS = `${LEAD} ${BODY}`.split(" ");
 const LEAD_COUNT = LEAD.split(" ").length;

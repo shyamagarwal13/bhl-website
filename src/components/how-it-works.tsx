@@ -22,6 +22,7 @@ const STEPS = [
   { t: "Map", d: "Learn how each team works: its AI tools, rules and review paths." },
   { t: "Analyze", d: "Causal analysis against comparison teams, with trends controlled for." },
   { t: "Answer", d: "The effect, the evidence behind it, and what to change." },
+  { t: "Test", d: "Check the advice with an experiment before anyone acts on it." },
 ];
 
 const READINGS = [
@@ -88,9 +89,8 @@ function AnswerCard() {
         </div>
 
         <p className="mt-6 text-[14.5px] leading-relaxed text-ink-2">
-          <span className="font-semibold text-ink">What to change:</span> check that AI pull
-          requests are really being reviewed, and move reviewers to the teams the mandate loaded
-          most.
+          <span className="font-semibold text-ink">What to change:</span> cut the review load
+          with smaller pull requests, and route AI pull requests to their code owners.
         </p>
       </div>
 

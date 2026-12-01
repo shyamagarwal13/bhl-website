@@ -54,7 +54,7 @@ function Hero() {
             <span className="inline-flex items-center gap-2 rounded-full border border-line bg-white/70 py-1.5 pl-2 pr-3.5 backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-ink" />
               <span className="text-[12.5px] font-semibold tracking-tight text-ink-2">
-                Your team is more than metrics
+                Make every AI dollar pay off
               </span>
             </span>
           </Reveal>
@@ -64,12 +64,12 @@ function Hero() {
                 screens, where two balanced lines read better than 20px type. */}
             <h1 className="display mx-auto mt-6 max-w-[19ch] text-[2.05rem] sm:max-w-none sm:text-[2.6rem] lg:text-[2.85rem]">
               <span className="block text-balance">
-                AI agents that tell engineering leaders
+                The control layer for AI spend
               </span>
               {/* The refraction lands on the promise, which is what the rest of the page
                   has to pay off. */}
               <span className="refract block text-balance">
-                what&apos;s actually working.
+                in software factories.
               </span>
             </h1>
           </Reveal>
@@ -85,8 +85,8 @@ function Hero() {
                 expected to decode, and there's nothing to decode here.
             */}
             <p className="mx-auto mt-8 max-w-xl text-[1.0625rem] leading-[1.95] text-ink-3">
-              Existing dashboards measure what you shipped. That&apos;s just more AI slop.
-              Behold&apos;s agents learn how your team works, measure what creates value, and run{" "}
+              Today&apos;s tools show what changed, not why. Behold&apos;s agents learn how your
+              people and agents work, measure what creates value, and run{" "}
               <span
                 className="mark whitespace-nowrap font-semibold text-ink"
                 style={{ background: "color-mix(in srgb, var(--s4) 32%, transparent)" }}
@@ -199,7 +199,7 @@ function Product() {
     <Section id="model" className="pb-24">
       <SectionHead
         width="wide"
-        title={<>One instrument, pointed at the whole lifecycle.</>}
+        title={<>One view of the whole lifecycle, for people and agents.</>}
       />
 
       <div className="mt-12">
@@ -232,8 +232,9 @@ function Cta() {
               Bring evidence to the next budget conversation.
             </h2>
             <p className="mx-auto mt-5 max-w-lg text-[1.0625rem] leading-relaxed text-white/70">
-              We&apos;re working with a small number of engineering organizations. Bring one
-              question about your AI rollout, and we&apos;ll answer it from your own data.
+              We&apos;re working with a small number of engineering organizations. Each one
+              starts with a question about its AI rollout, answered from its own data, and the
+              answer stays live on the platform.
             </p>
             <div id="demo" className="mt-9 flex scroll-mt-32 justify-center">
               <DemoForm tone="dark" />

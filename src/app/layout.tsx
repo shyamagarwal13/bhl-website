@@ -44,9 +44,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Behold: AI agents that tell engineering leaders what's actually working";
+const title = "Behold: the control layer for AI spend in software factories";
 const description =
-  "Existing dashboards measure what you shipped, which is just more AI slop. Behold's agents learn how your team works, measure value-oriented metrics, and run causal, science-backed analysis on your own data, so every answer comes with what to change. Built by Carnegie Mellon researchers.";
+  "Today's tools show what changed, not why. Behold traces the mechanism behind every number, fitted to your company's own data, and tells you which AI spend pays off and what to do next. Built by Carnegie Mellon researchers.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://beholdlabs.dev"),

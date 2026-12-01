@@ -147,7 +147,7 @@ export function Lifecycle() {
   if (!pinned) {
     return (
       <section id="products" className="mx-auto max-w-[var(--maxw)] px-6 py-24">
-        <SectionHead width="wide" title={<>Three products, and the work they read.</>} />
+        <SectionHead width="wide" title={<>One control layer: see the work, see the spend, route the work.</>} />
         <div className="mt-14 flex flex-col gap-20">
           {STEPS.map((s) => (
             <Reveal key={s.k}>

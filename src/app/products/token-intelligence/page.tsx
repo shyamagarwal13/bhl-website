@@ -86,7 +86,7 @@ export default function Page() {
           eyebrow="Return"
           band="var(--s5)"
           title="ROI that survives someone checking it."
-          body="The honest version of return is not spend divided by pull requests. It is spend set against what the resulting work was worth, minus what it cost to keep, and the second term is where most of the answer lives. This is the same Slop Index from engineering intelligence, pointed at the bill."
+          body="The honest version of return is not spend divided by pull requests. It is spend set against what the resulting work was worth, minus what it cost to keep, and the second term is where most of the answer lives. This is the same slop cost from engineering intelligence, pointed at the bill."
           points={[
             "Spend against surviving work, not merged work",
             "Net of the rework and review burden the spend created",

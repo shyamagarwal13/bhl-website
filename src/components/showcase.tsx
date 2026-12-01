@@ -61,7 +61,7 @@ const PANES: Pane[] = [
     tab: "Engineering analytics",
     title: "Engineering analytics",
     blurb:
-      "Delivery measured end to end, from the moment work is picked up to the moment a customer can use it, with the time each stage actually consumed.",
+      "Delivery measured end to end, from idea and spec to the moment a customer can use it, with the time each stage actually consumed by people and by agents.",
     window: (
       <AppWindow
         url="app.beholdlabs.dev/delivery"
@@ -270,7 +270,7 @@ const PANES: Pane[] = [
                   "Review load and reviewer burnout risk",
                   "Code health and quality debt by service",
                   "Agent evaluation against your own test suite",
-                  "Software capitalisation and R&D tax reporting",
+                  "Token spend against output, per engineer",
                   "Abandoned work as a share of engineering spend",
                 ].map((x) => (
                   <li key={x} className="flex items-start gap-2 text-[11px] leading-relaxed text-ink-2">

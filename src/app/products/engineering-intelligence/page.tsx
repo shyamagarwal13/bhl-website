@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Engineering intelligence",
   description:
-    "Delivery, review and quality metrics that separate work someone thought about from work that merely merged. Slop Index, Judgment Rate, DORA and benchmarks, all priced.",
+    "Delivery, review and quality metrics that separate work someone thought about from work that merely merged. Slop cost, judgment and taste, DORA and benchmarks, all priced.",
 };
 
 export default function Page() {
@@ -29,7 +29,7 @@ export default function Page() {
 
       <Band>
         <Signal
-          eyebrow="The Slop Index"
+          eyebrow="Slop cost"
           band="var(--s5)"
           title="The number your other dashboard is scoring as productivity."
           body="Slop is work that looks right, passes review, and costs you later. It does not show up in throughput because throughput counts it as a win. We compute it from what happens to a change after it merges, and we price it, so the conversation happens in a budget meeting rather than a retro."
@@ -40,7 +40,7 @@ export default function Page() {
             "Orphaned change: work no author can account for at sampling",
           ]}
           panel={
-            <Card title="Slop Index" meta="Q3 · all teams">
+            <Card title="Slop cost" meta="Q3 · all teams">
               <div className="flex items-end justify-between gap-4">
                 <div className="flex items-baseline gap-2">
                   <span className="figure text-[3.2rem] text-ink">
@@ -71,7 +71,7 @@ export default function Page() {
       <Band tone="paper">
         <Signal
           flip
-          eyebrow="The Judgment Rate"
+          eyebrow="Judgment and taste"
           band="var(--t3)"
           title="The only number that goes up when people think harder."
           body="Judgment leaves a trace, just not in the event log. It is in what got rejected, what got redirected, and what was thrown away before it cost anything. We read the artifact rather than the metadata, which is why we can see a reviewer who changed the direction of a change and not merely its wording."
@@ -82,7 +82,7 @@ export default function Page() {
             "Concentration: whether judgment sits with three people or thirty",
           ]}
           panel={
-            <Card title="Judgment Rate" meta="by team · rolling 90d">
+            <Card title="Judgment and taste" meta="by team · rolling 90d">
               <div className="flex items-end justify-between gap-4">
                 <div className="flex items-baseline gap-2">
                   <span className="figure text-[3.2rem] text-ink">
@@ -118,12 +118,12 @@ export default function Page() {
         <Signal
           eyebrow="Delivery and review"
           title="The standard reporting, done properly."
-          body="Delivery, review health, quality and DORA, attributed to teams and initiatives rather than to individuals, and benchmarked against organizations we will name rather than an industry average nobody can audit."
+          body="Delivery, review health, quality and DORA, attributed to teams and initiatives rather than to individuals, and benchmarked across companies, anonymized, rather than against an industry average nobody can audit."
           points={[
             "DORA, with the distribution shown and not just the median",
             "Review as a gate or a bottleneck, per team and per repository",
             "Incidents traced back to the change that introduced them",
-            "Benchmarks against a named comparison set",
+            "Anonymized benchmarks across companies",
           ]}
           panel={
             <AppWindow url="app.beholdlabs.dev/delivery" active="Delivery" tabs={["Overview", "By team"]}>
