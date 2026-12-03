@@ -69,7 +69,7 @@ function Panel({
           style={{ background: good ? "var(--pos)" : "var(--s5)" }}
         />
         <span
-          className={`font-mono text-[10.5px] uppercase tracking-[0.16em] ${
+          className={`text-[12.5px] font-semibold ${
             good ? "text-ink-4" : "text-white/45"
           }`}
         >
@@ -155,8 +155,8 @@ export function TwoDashboards() {
         */}
         <Reveal delay={180}>
           <div className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <p className="hand text-[1.5rem] leading-snug text-ink-3 sm:text-[1.7rem]">
-              measuring output rewards whoever produces the most of it
+            <p className="h2 text-[1.6rem] leading-snug text-ink sm:text-[1.9rem]">
+              Measuring output rewards whoever produces the most of it.
             </p>
             <span className="hidden h-px flex-1 bg-line-2 sm:block" />
           </div>
@@ -166,12 +166,7 @@ export function TwoDashboards() {
           <p className="mt-7 max-w-3xl text-[1.0625rem] leading-relaxed text-ink-2">
             When writing was expensive, volume was a reasonable proxy for effort. It is not one
             any more. The scarce input is no longer production, it is{" "}
-            <span
-              className="mark font-semibold text-ink"
-              style={{ background: "color-mix(in srgb, var(--s4) 32%, transparent)" }}
-            >
-              judgment
-            </span>
+<span className="font-semibold text-accent-2">judgment</span>
             : knowing what to build, what to keep, what to throw away, and where a person still
             has to be the one deciding.
           </p>

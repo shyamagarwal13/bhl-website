@@ -47,7 +47,7 @@ function SlopMeter() {
           </p>
         </div>
         <div className="text-right">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-4">
+          <p className="text-[12.5px] font-semibold text-ink-4">
             Priced
           </p>
           <p className="figure mt-1 text-[1.7rem] text-ink">
@@ -106,7 +106,7 @@ function JudgmentBars() {
           </p>
         </div>
         <div className="text-right">
-          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-4">
+          <p className="text-[12.5px] font-semibold text-ink-4">
             Avoided
           </p>
           <p className="figure mt-1 text-[1.7rem] text-ink">
@@ -177,7 +177,7 @@ export function Instruments() {
             <div className="flex h-full flex-col rounded-2xl border border-line bg-white p-7 lift sm:p-9">
               <div className="flex items-center gap-2.5">
                 <span className="h-2 w-2 rounded-full" style={{ background: c.band }} />
-                <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-4">
+                <span className="text-[12.5px] font-semibold text-ink-4">
                   {c.name}
                 </span>
               </div>

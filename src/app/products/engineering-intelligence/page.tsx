@@ -49,7 +49,7 @@ export default function Page() {
                   <span className="font-mono text-[11px] text-ink-4">/ 100</span>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-4">
+                  <p className="text-[10.5px] font-semibold text-ink-4">
                     Priced
                   </p>
                   <p className="tabular text-[1.25rem] font-extrabold tracking-tight text-ink">
@@ -91,7 +91,7 @@ export default function Page() {
                   <span className="font-mono text-[11px] text-ink-4">%</span>
                 </div>
                 <div className="text-right">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-4">
+                  <p className="text-[10.5px] font-semibold text-ink-4">
                     Avoided
                   </p>
                   <p className="tabular text-[1.25rem] font-extrabold tracking-tight text-ink">

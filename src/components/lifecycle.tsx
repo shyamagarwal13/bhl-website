@@ -5,7 +5,6 @@ import { EngArt } from "./product/art";
 import { SpendDecay } from "./product/spend-decay";
 import { Reveal } from "./reveal";
 import { RouterFlow } from "./router-flow";
-import { SectionHead } from "./section-head";
 
 /*
  * The three products, walked through by scrolling.
@@ -147,7 +146,10 @@ export function Lifecycle() {
   if (!pinned) {
     return (
       <section id="products" className="mx-auto max-w-[var(--maxw)] px-6 py-24">
-        <SectionHead width="wide" title={<>One control layer: see the work, see the spend, route the work.</>} />
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="eyebrow">Products</p>
+          <h2 className="h2 mt-3 text-balance text-[2.1rem] sm:text-[2.75rem]">One control layer: see the work, see the spend, route the work.</h2>
+        </div>
         <div className="mt-14 flex flex-col gap-20">
           {STEPS.map((s) => (
             <Reveal key={s.k}>

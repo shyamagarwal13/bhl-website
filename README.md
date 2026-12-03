@@ -10,14 +10,14 @@ npm run build    # production build + type check
 
 ## Design
 
-Single-theme by intent. The name is about seeing clearly and the product is an instrument
-panel, so the site reads as one: a dark observatory ground with two signal colours doing
-distinct jobs — warm gold for insight, teal for data and positive movement. Tokens live in
-`src/app/globals.css` and are inherited from the product's own palette so the site and the
-app feel like one company.
+Clean light neutral, shared with the product app: white page, `#F7F7F5` bands, hairline
+`#E7E7E4` borders, ink `#111418`. One accent, brand orange `#B45309` (tint `#FFF4E8`), used
+sparingly for highlights and small marks; primary buttons are ink. Chart series keep their
+own fixed order (`--s1`…`--s5`). Tokens live in `src/app/globals.css`.
 
-Type is a designed pair: **Instrument Serif** for statements, **Instrument Sans** for the
-work, **JetBrains Mono** for anything that behaves like an instrument reading.
+Type: **Inter** for everything UI and body, **Instrument Serif** only for the hero and section
+headlines (matching the pitch deck), **JetBrains Mono** only inside product mocks (URLs,
+terminal lines).
 
 ## Structure
 

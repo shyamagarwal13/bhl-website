@@ -26,32 +26,35 @@
 */
 
 :root {
-  /* Ground — cold sage paper, chosen not inherited */
+  /* Ground: clean light neutral. Page is white; --paper is the subtle surface for bands. */
   --white: #ffffff;
-  --paper: #eceee8;
-  --paper-2: #dfe2da;
-  --line: #d5d9cf;
-  --line-2: #bcc2b4;
+  --paper: #f7f7f5;
+  --paper-2: #f4f4f1;
+  --line: #e7e7e4;
+  --line-2: #d6d6d2;
 
-  /* Ink — blue-black, so it reads as ink rather than as UI grey */
-  --ink: #12171a;
-  --ink-2: #2e383c;
-  --ink-3: #55646a;
-  --ink-4: #879599;
+  /* Ink */
+  --ink: #111418;
+  --ink-2: #2b3036;
+  --ink-3: #4b5157;
+  --ink-4: #6b7177;
 
-  /* The oxidation series — five bands, always in this order */
-  --s1: #1f5f6b; /* petrol    */
-  --s2: #4a7c8c; /* steel     */
-  --s3: #3e9e86; /* verdigris */
-  --s4: #a8843c; /* brass     */
-  --s5: #b4452c; /* rust      */
+  /* Brand accent: one orange, used sparingly */
+  --accent: #b45309;
+  --accent-2: #92400e;
+  --accent-tint: #fff4e8;
 
-  /* Text-safe series. The display bands are tuned for fills and sit too light for type on
-     paper; these darkened stops keep the same hue order above the 3:1 large-text floor. */
+  /* Data series, always in this order (charts only) */
+  --s1: #1f5f6b; /* petrol */
+  --s2: #4a7c8c; /* steel  */
+  --s3: #2f8f78; /* green  */
+  --s4: #d9822b; /* orange */
+  --s5: #b4452c; /* rust   */
+
   --t1: #17484f;
   --t2: #35606d;
   --t3: #2b7a66;
-  --t4: #7e6129;
+  --t4: #92400e;
   --t5: #8e3421;
 
   --pos: #2b7a66;
@@ -84,6 +87,9 @@
   --color-t5: var(--t5);
   --color-pos: var(--pos);
   --color-neg: var(--neg);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-accent-tint: var(--accent-tint);
 
   --font-sans: var(--font-archivo);
   --font-display: var(--font-display-face);
@@ -104,11 +110,11 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 7rem;
-  background: var(--paper);
+  background: var(--white);
 }
 
 body {
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -116,7 +122,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--s1) 20%, transparent);
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
   color: var(--ink);
 }
 
@@ -144,8 +150,8 @@ body {
 .display {
   font-family: var(--font-display), Georgia, serif;
   font-weight: 400;
-  letter-spacing: -0.012em;
-  line-height: 1.03;
+  letter-spacing: -0.015em;
+  line-height: 1.02;
 }
 
 .h2 {
@@ -167,11 +173,11 @@ body {
   across a room.
 */
 .figure {
-  font-family: var(--font-display), Georgia, serif;
-  font-weight: 400;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.02em;
-  line-height: 0.9;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
 }
 
 /* Hairline rule used as structure: section openings, column gutters, table seams. Kept as
@@ -179,33 +185,20 @@ body {
    another. */
 .rule {
   height: 1px;
-  background: var(--line-2);
+  background: var(--line);
 }
 
 /* Emphasis inside a headline — the one place color enters the type. */
 .refract {
-  background: linear-gradient(96deg, var(--t1), var(--t2) 34%, var(--t3) 62%, var(--t4) 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  /*
-    background-clip:text paints only inside the element box. `.display` runs a 1.02
-    line-height, so the box ends above the descenders — g, y and p get no fill and
-    vanish. Pad the box down past them and pull the same amount back out of the layout
-    so nothing shifts. Needs a block/inline-block box to take the padding.
-  */
-  display: inline-block;
-  padding-bottom: 0.18em;
-  margin-bottom: -0.18em;
+  color: var(--accent);
 }
 
 .eyebrow {
-  font-family: var(--font-mono), ui-monospace, monospace;
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  font-weight: 500;
-  color: var(--ink-4);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  color: var(--accent);
 }
 
 /*
@@ -257,53 +250,30 @@ body {
 */
 .refraction {
   background:
-    /* verdigris, upper left, the larger and more diffuse of the two */
-    radial-gradient(
-      62% 74% at 18% 6%,
-      color-mix(in srgb, var(--s3) 26%, transparent) 0%,
-      transparent 62%
-    ),
-    /* rust, upper right, tighter and warmer */
-    radial-gradient(
-      48% 58% at 86% 2%,
-      color-mix(in srgb, var(--s5) 18%, transparent) 0%,
-      transparent 64%
-    ),
-    /* brass wash bridging the two so they read as one reaction, not two spots */
-    radial-gradient(
-      80% 46% at 52% 0%,
-      color-mix(in srgb, var(--s4) 12%, transparent) 0%,
-      transparent 70%
-    ),
-    /* settle everything back to paper before the content below it */
-    linear-gradient(180deg, transparent 52%, var(--paper) 96%),
-    var(--paper);
+    radial-gradient(70% 60% at 50% -10%, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 70%),
+    var(--white);
 }
 
 .grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.1;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  content: none;
 }
 
 /* --- elevation ------------------------------------------------------------ */
 
 .lift {
   box-shadow:
-    0 1px 2px rgba(14, 17, 22, 0.04),
-    0 8px 24px -10px rgba(14, 17, 22, 0.1);
+    0 0 0 1px rgba(17, 20, 24, 0.06),
+    0 1px 2px rgba(17, 20, 24, 0.04),
+    0 8px 24px -12px rgba(17, 20, 24, 0.08);
 }
 
 /* The far shadow is tinted petrol rather than neutral: on a sage ground a grey shadow goes
    muddy, while a shadow carrying a little of the darkest band reads as depth. */
 .lift-lg {
   box-shadow:
-    0 2px 6px rgba(18, 23, 26, 0.05),
-    0 28px 64px -20px rgba(18, 23, 26, 0.2),
-    0 60px 120px -50px rgba(31, 95, 107, 0.28);
+    0 0 0 1px rgba(17, 20, 24, 0.07),
+    0 2px 6px rgba(17, 20, 24, 0.04),
+    0 32px 72px -28px rgba(17, 20, 24, 0.22);
 }
 
 /* --- scroll reveal -------------------------------------------------------- */
@@ -700,5 +670,13 @@ body {
 
   .packet {
     opacity: 0.9;
+  }
+}
+
+/* Reduced motion: show each cell's verdict instead of leaving the field blank. */
+@media (prefers-reduced-motion: reduce) {
+  .cell-flip {
+    animation: none !important;
+    background-color: var(--verdict) !important;
   }
 }

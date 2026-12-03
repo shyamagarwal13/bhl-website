@@ -501,7 +501,7 @@ export function RouterFlow() {
                     work that just landed. Keyed on the session so it replays, staggered down
                     the board so the column reads as being scored rather than swapped. */}
                 <span className="shrink-0 text-right">
-                  <span className="block font-mono text-[8.5px] uppercase tracking-[0.14em] text-ink-4">
+                  <span className="block text-[10.5px] font-semibold text-ink-4">
                     scores
                   </span>
                   <span
@@ -522,7 +522,7 @@ export function RouterFlow() {
                   {m.cost}
                 </span>
                 <span
-                  className="w-[42px] shrink-0 pl-1 text-right font-mono text-[8.5px] uppercase tracking-[0.14em]"
+                  className="w-[42px] shrink-0 pl-1 text-right text-[10.5px] font-semibold"
                   style={{
                     color: "var(--s5)",
                     opacity: on ? 1 : 0,

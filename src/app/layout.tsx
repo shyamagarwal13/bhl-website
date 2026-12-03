@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo, Caveat, Instrument_Serif, JetBrains_Mono } from "next/font/google";
+import { Caveat, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import { ContactProvider } from "@/components/contact";
 import "./globals.css";
 
@@ -22,7 +22,7 @@ const display = Instrument_Serif({
 
 // The working voice. Archivo is a grotesque with square-ish counters that holds its shape
 // at 13px in a dense table, which is most of what this site is.
-const sans = Archivo({
+const sans = Inter({
   variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
