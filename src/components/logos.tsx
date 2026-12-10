@@ -65,31 +65,3 @@ export function MicrosoftMark({ height = 26, className }: MarkProps) {
   );
 }
 
-
-/*
- * Stanford, set as type rather than redrawn artwork: a serif wordmark in the page's ink.
- * textLength pins the width so the mark sizes by height like the others.
- */
-export function StanfordMark({ height = 26, className }: MarkProps) {
-  return (
-    <svg
-      viewBox="0 0 300 40"
-      height={height}
-      width={height * (300 / 40)}
-      fill="currentColor"
-      role="img"
-      aria-label="Stanford University"
-      className={className}
-    >
-      <text
-        x="0"
-        y="31"
-        textLength="300"
-        lengthAdjust="spacingAndGlyphs"
-        style={{ fontFamily: "var(--font-wordmark-serif), Georgia, serif", fontWeight: 600, fontSize: 37 }}
-      >
-        Stanford University
-      </text>
-    </svg>
-  );
-}

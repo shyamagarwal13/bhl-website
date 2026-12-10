@@ -1,6 +1,6 @@
 # Behold Labs — website
 
-Marketing site for Behold Labs. **Currently a one-screen private-preview page** (`src/app/page.tsx`); the full site with all sections and product pages is archived at the git tag `full-site-2026-12` (and the `revamp` branch). Set `NEXT_PUBLIC_BOOKING_URL` to a Cal.com/Calendly link to make "Book a call" open a scheduler; without it, the button opens the contact form, which saves the lead. Next.js 16 (App Router) + Tailwind v4, deployed on Vercel.
+Marketing site for Behold Labs. Next.js 16 (App Router) + Tailwind v4, deployed on Vercel.
 
 ```bash
 npm install
