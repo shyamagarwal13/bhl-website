@@ -17,7 +17,7 @@ export default function Eleven() {
           <span className="h-4 w-px bg-black/15" aria-hidden="true" />
           <span className="font-medium tracking-tight">Behold Labs</span>
         </span>
-        <BookCall variant="text" />
+        <BookCall variant="text" label="Get in touch" contactOnly />
       </header>
 
       <section className="px-5 pt-[6vh] sm:px-6 sm:pt-[5vh]">

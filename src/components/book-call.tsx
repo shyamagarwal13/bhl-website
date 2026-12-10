@@ -31,19 +31,28 @@ function Arrow() {
   );
 }
 
-export function BookCall({ variant = "solid" }: { variant?: keyof typeof styles }) {
+export function BookCall({
+  variant = "solid",
+  label = "Book a call",
+  contactOnly = false,
+}: {
+  variant?: keyof typeof styles;
+  label?: string;
+  /** Always open the contact dialog, even when a booking link is configured. */
+  contactOnly?: boolean;
+}) {
   const open = useContact();
   const className = styles[variant];
-  if (BOOKING_URL) {
+  if (BOOKING_URL && !contactOnly) {
     return (
       <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className={className}>
-        Book a call <Arrow />
+        {label} <Arrow />
       </a>
     );
   }
   return (
     <button type="button" onClick={() => open()} className={className}>
-      Book a call <Arrow />
+      {label} <Arrow />
     </button>
   );
 }
