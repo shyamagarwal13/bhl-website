@@ -11,6 +11,10 @@ const BOOKING_URL = process.env.NEXT_PUBLIC_BOOKING_URL;
 const styles = {
   solid:
     "group inline-flex h-12 items-center gap-2.5 rounded-full bg-white px-6 text-[14.5px] font-semibold text-[#07080a] shadow-[0_0_0_1px_rgba(255,255,255,0.1),0_8px_30px_-8px_rgba(232,137,58,0.45)] transition-[transform,box-shadow] duration-300 hover:scale-[1.03] hover:shadow-[0_0_0_1px_rgba(255,255,255,0.2),0_10px_44px_-6px_rgba(232,137,58,0.65)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
+  ink:
+    "group inline-flex h-12 items-center gap-2.5 rounded-full bg-[#111418] px-6 text-[14.5px] font-semibold text-white shadow-[0_1px_0_rgba(255,255,255,0.1)_inset,0_10px_30px_-12px_rgba(17,20,24,0.6)] transition-transform duration-300 hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111418]",
+  "ghost-light":
+    "group inline-flex h-10 items-center gap-2 rounded-full border border-[#d6d6d2] bg-white/70 px-4.5 text-[13.5px] font-medium text-[#2b3036] backdrop-blur transition-colors hover:border-[#111418] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#111418]",
   ghost:
     "group inline-flex h-10 items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-4.5 text-[13.5px] font-medium text-white/85 backdrop-blur transition-colors hover:border-white/30 hover:bg-white/[0.07] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white",
 };
@@ -23,7 +27,7 @@ function Arrow() {
   );
 }
 
-export function BookCall({ variant = "solid" }: { variant?: "solid" | "ghost" }) {
+export function BookCall({ variant = "solid" }: { variant?: keyof typeof styles }) {
   const open = useContact();
   const className = styles[variant];
   if (BOOKING_URL) {
