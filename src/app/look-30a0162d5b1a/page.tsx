@@ -11,12 +11,13 @@ const VARIANTS = [
   { n: 8, name: "Behold green, calmer threads", note: "Variant 7 with the disordered threads gathered into a cloud mid-left instead of covering the whole left side." },
   { n: 9, name: "Behold green, messier threads", note: "Variant 7 with the disordered threads spread over the full height and crossing more." },
   { n: 10, name: "One green", note: "Variant 9 with the panel in the same green as \u201cAI spend\u201d." },
+  { n: 11, name: "One green, balanced logos", note: "Variant 10 with the four logos sized to look equal, and \u201cthe world\u2019s leading AI organizations\u201d." },
 ];
 
 export default function Index() {
   return (
     <main className="min-h-[100svh] bg-[#f3f3f1] px-6 py-16 font-[family-name:var(--font-tight)] text-[#0b0b0c] sm:px-12">
-      <p className="text-[15px] text-black/45">Behold Labs · one-screen page, ten directions</p>
+      <p className="text-[15px] text-black/45">Behold Labs · one-screen page, eleven directions</p>
       <ul className="mt-10 divide-y divide-black/10 border-y border-black/10">
         {VARIANTS.map((v) => (
           <li key={v.n}>
