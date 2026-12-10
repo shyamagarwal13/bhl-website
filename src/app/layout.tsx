@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
+import { Instrument_Serif, Inter, Inter_Tight, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { ContactProvider } from "@/components/contact";
 import "./globals.css";
 
@@ -22,6 +22,14 @@ const display = Instrument_Serif({
 
 // The working voice. Archivo is a grotesque with square-ish counters that holds its shape
 // at 13px in a dense table, which is most of what this site is.
+// Display grotesque for the Swiss-style direction.
+const tight = Inter_Tight({
+  variable: "--font-tight",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
 const sans = Inter({
   variable: "--font-archivo",
   subsets: ["latin"],
@@ -80,7 +88,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable} ${mono.variable} ${wordmarkSerif.variable}`}
+      className={`${sans.variable} ${display.variable} ${mono.variable} ${wordmarkSerif.variable} ${tight.variable}`}
     >
       <body className="min-h-screen bg-[#07080a]">
         {/* holds the single contact dialog, so the nav can open it without a pill */}
