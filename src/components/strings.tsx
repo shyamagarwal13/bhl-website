@@ -5,7 +5,11 @@ import { useEffect, useRef } from "react";
 /*
  * String art for the orange panel. On the left, many threads start from scattered points and
  * wander in; all of them pass through one narrow waist (the control layer); on the right they
- * leave in even, ordered fans. The threads breathe slowly. Reduced motion gets a still frame.
+ * leave in even, ordered fans. The threads breathe slowly.
+ *
+ * The waist follows the pointer (or a finger) across the panel and eases back to centre when
+ * it leaves; moving quickly sets the threads shaking, and they settle again. Reduced motion
+ * gets a still frame with no interaction.
  */
 
 const N = 64;
@@ -32,14 +36,50 @@ export function Strings({ className = "" }: { className?: string }) {
     let raf = 0;
     const t0 = performance.now();
 
+    // waist position (eased), its target, and how agitated the threads are
+    let cx = 600, cy = 300, tx = 600, ty = 300, energy = 0;
+    let last: { x: number; y: number; t: number } | null = null;
+
+    const toLocal = (e: PointerEvent) => {
+      const m = svg.getScreenCTM();
+      if (!m) return null;
+      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+      return { x: p.x, y: p.y };
+    };
+    const onMove = (e: PointerEvent) => {
+      const p = toLocal(e);
+      if (!p) return;
+      tx = Math.min(940, Math.max(260, p.x));
+      ty = Math.min(500, Math.max(100, p.y));
+      const now = performance.now();
+      if (last) {
+        const v = Math.hypot(p.x - last.x, p.y - last.y) / Math.max(8, now - last.t);
+        energy = Math.min(1.6, energy + v * 0.25);
+      }
+      last = { x: p.x, y: p.y, t: now };
+    };
+    const onLeave = () => {
+      tx = 600;
+      ty = 300;
+      last = null;
+    };
+    if (!reduce) {
+      svg.addEventListener("pointermove", onMove);
+      svg.addEventListener("pointerdown", onMove);
+      svg.addEventListener("pointerleave", onLeave);
+    }
+
     const draw = (now: number) => {
       const t = (now - t0) / 1000;
-      const cx = 600;
-      const cy = 300;
+      cx += (tx - cx) * 0.07;
+      cy += (ty - cy) * 0.07;
+      energy *= 0.96;
       threads.forEach((th, i) => {
-        const wob = Math.sin(t * 0.35 * th.sp + th.ph);
+        const wob =
+          Math.sin(t * 0.35 * th.sp + th.ph) * (1 + energy) +
+          Math.sin(t * 6 * th.sp + th.ph * 3) * energy * 0.6;
         const y0 = th.y0 + wob * 18;
-        const waist = cy + (th.y1 - 300) * 0.035;
+        const waist = cy + (th.y1 - 300) * 0.035 + wob * energy * 6;
         const k = th.c * 520;
         // left: from scattered edge point into the waist; right: from the waist out to an even lane
         const d =
@@ -51,7 +91,12 @@ export function Strings({ className = "" }: { className?: string }) {
       if (!reduce) raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(raf);
+    return () => {
+      cancelAnimationFrame(raf);
+      svg.removeEventListener("pointermove", onMove);
+      svg.removeEventListener("pointerdown", onMove);
+      svg.removeEventListener("pointerleave", onLeave);
+    };
   }, []);
 
   return (
