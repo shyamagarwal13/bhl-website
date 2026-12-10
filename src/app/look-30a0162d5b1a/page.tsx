@@ -1,0 +1,29 @@
+import Link from "next/link";
+
+const VARIANTS = [
+  { n: 1, name: "Swiss editorial", note: "Large grotesque type on a light grid, one orange panel with threads that pass through a single point." },
+  { n: 2, name: "Instrument dial", note: "Dark, serif headline, a slowly turning dial of fine ticks with one orange arc." },
+  { n: 3, name: "Warm glow", note: "Dark, bold sans headline over a slow amber glow." },
+  { n: 4, name: "Editorial light", note: "Off-white paper, serif headline, black button, institution logos." },
+];
+
+export default function Index() {
+  return (
+    <main className="min-h-[100svh] bg-[#f3f3f1] px-6 py-16 font-[family-name:var(--font-tight)] text-[#0b0b0c] sm:px-12">
+      <p className="text-[15px] text-black/45">Behold Labs · one-screen page, four directions</p>
+      <ul className="mt-10 divide-y divide-black/10 border-y border-black/10">
+        {VARIANTS.map((v) => (
+          <li key={v.n}>
+            <Link href={`/look-30a0162d5b1a/${v.n}`} className="grid grid-cols-12 gap-4 py-6 hover:bg-black/[0.03]">
+              <span className="col-span-2 text-[clamp(2rem,4vw,3.5rem)] font-medium leading-none tracking-[-0.04em] sm:col-span-1">{v.n}</span>
+              <span className="col-span-10 sm:col-span-11">
+                <span className="block text-[22px] font-medium tracking-tight">{v.name} →</span>
+                <span className="mt-1 block max-w-xl text-[15px] text-black/55">{v.note}</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}
