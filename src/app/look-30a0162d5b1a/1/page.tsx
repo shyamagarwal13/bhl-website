@@ -1,62 +1,51 @@
-import { Logomark } from "@/components/brand";
 import { BookCall } from "@/components/book-call";
-import { CarnegieMellonUniversityMark, GoogleMark, MicrosoftMark, StanfordMark } from "@/components/logos";
 import { Strings } from "@/components/strings";
 
 /*
- * Direction 1: Swiss editorial. Light grey ground, one large grotesque statement on a
- * twelve-column grid, and one orange panel carrying the image: threads that wander in, pass
- * through a single point, and leave in order. The point follows the pointer.
+ * Direction D: Swiss editorial. Light grey ground, one large grotesque statement set on a
+ * twelve-column grid, small labels in the margin column, and one saturated panel carrying
+ * the image: threads that wander in, pass through one narrow point, and leave in order.
  */
 
-export default function One() {
+export default function D() {
   return (
     <main className="min-h-[100svh] bg-[#f3f3f1] font-[family-name:var(--font-tight)] text-[#0b0b0c] antialiased">
-      <header className="flex items-center justify-between px-5 pt-5 text-[15px] sm:px-6">
-        <span className="flex items-center gap-3">
-          <Logomark size={17} />
-          <span className="h-4 w-px bg-black/15" aria-hidden="true" />
-          <span className="font-medium tracking-tight">Behold Labs</span>
+      <header className="grid grid-cols-2 gap-6 px-5 pt-5 text-[15px] sm:grid-cols-12 sm:px-6">
+        <span className="font-medium sm:col-span-6">Behold Labs</span>
+        <span className="hidden text-[#0b0b0c]/45 sm:col-span-4 sm:block">Private preview, 2026</span>
+        <span className="text-right sm:col-span-2">
+          <BookCall variant="text" />
         </span>
-        <BookCall variant="text" />
       </header>
 
-      <section className="px-5 pt-[6vh] sm:px-6 sm:pt-[5vh]">
+      <section className="grid grid-cols-12 gap-x-6 px-5 pt-[9vh] sm:px-6 sm:pt-[11vh]">
+        <p className="rise col-span-12 mb-4 text-[15px] text-[#0b0b0c]/45 sm:col-span-3 sm:mb-0 sm:pt-[0.9vw]">What we&apos;re building</p>
         <h1
-          className="rise mx-auto max-w-[22ch] text-center text-[clamp(2.6rem,6vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-balance lg:max-w-none"
+          className="rise col-span-12 text-[clamp(2.6rem,5.5vw,5.75rem)] font-medium leading-[0.98] tracking-[-0.045em] sm:col-span-9 sm:indent-[18%]"
           style={{ ["--d" as string]: "80ms" }}
         >
-          The control layer for <span className="text-[#ff4f00]">AI&nbsp;spend</span>{" "}
-          <br className="hidden lg:block" />
-          in software factories.
+          The control layer <span className="text-[#ff4f00]">→</span> for AI spend in software factories.
         </h1>
       </section>
 
-      <section className="rise px-5 pt-[5vh] sm:px-6 sm:pt-[4vh]" style={{ ["--d" as string]: "150ms" }}>
-        <p className="text-center text-[15px] text-black/50 sm:text-[16px]">
-          From scientists and engineers at the world&rsquo;s best organizations
-        </p>
-        <ul className="mx-auto mt-5 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6 text-black sm:mt-5 sm:gap-x-16">
-          <li><CarnegieMellonUniversityMark height={24} className="h-[17px] w-auto sm:h-[24px]" /></li>
-          <li><StanfordMark height={27} className="h-[20px] w-auto sm:h-[27px]" /></li>
-          <li><GoogleMark height={32} className="h-[24px] w-auto sm:h-[32px]" /></li>
-          <li><MicrosoftMark height={30} className="h-[22px] w-auto sm:h-[30px]" /></li>
-        </ul>
-      </section>
-
-      <section className="px-5 pt-[5vh] sm:px-6 sm:pt-[5vh]">
+      <section className="px-5 pt-[7vh] sm:px-6">
         <div className="rise relative h-[50vh] min-h-[420px] overflow-hidden bg-[#ff4f00]" style={{ ["--d" as string]: "220ms" }}>
-          <Strings className="absolute inset-0 h-full w-full cursor-crosshair touch-none" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end p-5 sm:p-7">
-            <div className="pointer-events-auto">
+          <Strings className="absolute inset-0 h-full w-full" interactive={false} />
+          <div className="absolute inset-x-0 bottom-0 grid grid-cols-12 items-end gap-6 p-5 text-white sm:p-7">
+            <p className="col-span-12 max-w-[26rem] text-[17px] leading-snug sm:col-span-6 sm:text-[19px]">
+              Software is now built by fleets of AI agents. Behold decides where that spend goes, and proves what it returns.
+            </p>
+            <div className="col-span-12 sm:col-span-6 sm:text-right">
               <BookCall variant="on-color" />
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="px-5 pb-6 pt-6 sm:px-6">
-        <p className="text-center text-[13px] text-black/40">© 2026 Behold Labs</p>
+      <footer className="grid grid-cols-12 gap-x-6 gap-y-3 px-5 pb-6 pt-8 text-[15px] sm:px-6">
+        <span className="col-span-12 text-[#0b0b0c]/45 sm:col-span-3">Built by people from</span>
+        <span className="col-span-12 sm:col-span-7">Carnegie Mellon, Stanford, Google, Microsoft</span>
+        <span className="col-span-12 text-[#0b0b0c]/45 sm:col-span-2 sm:text-right">© 2026 Behold Labs</span>
       </footer>
     </main>
   );

@@ -16,7 +16,7 @@ const N = 64;
 
 type Thread = { y0: number; y1: number; c: number; ph: number; sp: number };
 
-export function Strings({ className = "" }: { className?: string }) {
+export function Strings({ className = "", interactive = true }: { className?: string; interactive?: boolean }) {
   const ref = useRef<SVGSVGElement>(null);
 
   useEffect(() => {
@@ -63,7 +63,7 @@ export function Strings({ className = "" }: { className?: string }) {
       ty = 300;
       last = null;
     };
-    if (!reduce) {
+    if (!reduce && interactive) {
       svg.addEventListener("pointermove", onMove);
       svg.addEventListener("pointerdown", onMove);
       svg.addEventListener("pointerleave", onLeave);
@@ -97,7 +97,7 @@ export function Strings({ className = "" }: { className?: string }) {
       svg.removeEventListener("pointerdown", onMove);
       svg.removeEventListener("pointerleave", onLeave);
     };
-  }, []);
+  }, [interactive]);
 
   return (
     <svg ref={ref} viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
