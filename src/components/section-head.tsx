@@ -32,10 +32,19 @@ export function SectionHead({
       <div>
         {/* rule and label span the whole measure; the heading below is constrained, which
             is what produces the stepped, opening-out feel as you descend the page */}
-        {label && <p className="eyebrow">{label}</p>}
+        {label ? (
+          <div className="flex items-baseline gap-5">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-ink-3">
+              {label}
+            </span>
+            <span className="rule mb-1 flex-1" />
+          </div>
+        ) : (
+          <span className="rule block" />
+        )}
 
         <h2
-          className={`h2 ${label ? "mt-3" : ""} text-balance text-[2.1rem] sm:text-[2.75rem] ${
+          className={`h2 mt-8 text-balance text-[2.1rem] sm:text-[2.7rem] ${
             width === "wide" ? "max-w-4xl" : "max-w-2xl"
           }`}
         >
@@ -43,7 +52,7 @@ export function SectionHead({
         </h2>
 
         {lead && (
-          <p className="mt-4 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-3">{lead}</p>
+          <p className="mt-5 max-w-2xl text-[1.0625rem] leading-relaxed text-ink-3">{lead}</p>
         )}
       </div>
     </Reveal>

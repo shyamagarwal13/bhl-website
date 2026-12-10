@@ -64,7 +64,7 @@ export function EngArt({ note = true }: { note?: boolean } = {}) {
   return (
     <div className="rounded-2xl border border-line bg-white/70 p-6 backdrop-blur-sm lift">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[10.5px] font-semibold text-ink-4">
+        <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-ink-4">
           Merged this quarter
         </span>
         <span className="tabular text-[13px] font-extrabold text-ink">{CELLS}</span>

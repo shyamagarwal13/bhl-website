@@ -102,7 +102,7 @@ export function UseCases() {
       <section id="use-cases" className="mx-auto max-w-[var(--maxw)] px-6 py-24">
         <Reveal>
           <div className="max-w-2xl">
-            <p className="eyebrow mb-3">Use cases</p>
+            <div className="mb-7 h-[3px] w-12 rounded-full bg-ink" />
             <h2 className="h2 text-balance text-[2.25rem] sm:text-[2.9rem]">
               What engineering leaders use it for.
             </h2>

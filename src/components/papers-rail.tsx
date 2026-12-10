@@ -70,7 +70,7 @@ export function PapersRail({ papers }: { papers: Paper[] }) {
                   </div>
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center gap-2">
-                      <span className="truncate text-[12.5px] font-semibold text-ink-4">
+                      <span className="truncate font-mono text-[10px] uppercase tracking-[0.12em] text-ink-4">
                         {p.venue}
                       </span>
                       <span className="ml-auto shrink-0 text-ink-4 transition-transform group-hover:translate-x-0.5">

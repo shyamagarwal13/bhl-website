@@ -9,7 +9,7 @@ import { useContact } from "./contact";
 // Root-relative rather than bare fragments: these same links render on the product pages,
 // where a bare fragment is a link to a section that is not on the document.
 const LINKS = [
-  { label: "How it works", href: "/#how-it-works" },
+  { label: "Platform", href: "/#model" },
   { label: "Use cases", href: "/#use-cases" },
   { label: "Research", href: "/#approach" },
 ];
@@ -91,13 +91,13 @@ export function Nav() {
         to offer. This states an actual finding from an actual paper and points at the rail
         where that paper is, so the click is paid off.
       */}
-      <div className="relative z-50 border-b border-line bg-paper">
+      <div className="relative z-50 bg-ink">
         <div className="px-4 py-2.5 text-center">
           <a
             href="/#approach"
-            className="group inline-flex items-center gap-2.5 text-[13px] text-ink-3 transition-colors hover:text-ink"
+            className="group inline-flex items-center gap-2.5 text-[12.5px] text-white/75 transition-colors hover:text-white"
           >
-            <span className="rounded-full bg-accent-tint px-2 py-0.5 text-[11.5px] font-semibold text-accent-2 ring-1 ring-accent/20">
+            <span className="rounded bg-s4 px-1.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-ink">
               New
             </span>
             Research: the same pull request data supports opposite conclusions
@@ -106,12 +106,13 @@ export function Nav() {
         </div>
       </div>
 
-      <header
-        className={`sticky top-0 z-40 border-b bg-white/80 backdrop-blur-xl transition-colors duration-300 ${past ? "border-line" : "border-transparent"}`}
-        onMouseLeave={() => setMenu(false)}
-      >
+      <header className="sticky top-0 z-40 px-4 pt-4" onMouseLeave={() => setMenu(false)}>
         <nav
-          className="mx-auto flex h-16 max-w-[var(--maxw)] items-center gap-8 px-4 sm:px-6"
+          className={`mx-auto flex h-[60px] max-w-[var(--maxw)] items-center gap-7 rounded-full border pl-5 pr-3 transition-all duration-300 ${
+            past
+              ? "border-line bg-white/85 backdrop-blur-xl lift"
+              : "border-line/70 bg-white/55 backdrop-blur-md"
+          }`}
         >
           <Wordmark />
 
@@ -122,7 +123,7 @@ export function Nav() {
                 onClick={() => setMenu((v) => !v)}
                 onMouseEnter={() => setMenu(true)}
                 aria-expanded={menu}
-                className="flex items-center gap-1.5 text-[14px] font-medium text-ink-3 transition-colors hover:text-ink"
+                className="flex items-center gap-1.5 text-[13.5px] font-medium text-ink-3 transition-colors hover:text-ink"
               >
                 Products
                 <svg
@@ -144,7 +145,7 @@ export function Nav() {
                 <a
                   href={l.href}
                   onMouseEnter={() => setMenu(false)}
-                  className="text-[14px] font-medium text-ink-3 transition-colors hover:text-ink"
+                  className="text-[13.5px] font-medium text-ink-3 transition-colors hover:text-ink"
                 >
                   {l.label}
                 </a>
@@ -158,7 +159,7 @@ export function Nav() {
             <button
               type="button"
               onClick={() => openContact()}
-              className="rounded-lg bg-ink px-3.5 py-2 text-[13.5px] font-semibold text-white transition-colors hover:bg-ink-2"
+              className="rounded-full bg-ink px-4 py-2 text-[13.5px] font-bold text-white transition-transform hover:scale-[1.03]"
             >
               Get in touch
             </button>
@@ -243,7 +244,7 @@ export function Nav() {
             {/* the product surface, flattened. Descriptions are dropped here: on a phone
                 they turn the menu into a page of its own. */}
             <div className="mt-4 border-t border-line pt-4">
-              <span className="mb-2 block px-3 text-[12px] font-semibold text-ink-4">
+              <span className="mb-2 block px-3 font-mono text-[10px] uppercase tracking-[0.16em] text-ink-4">
                 Products
               </span>
               <ul className="flex flex-col">
@@ -267,7 +268,7 @@ export function Nav() {
                 setOpen(false);
                 openContact();
               }}
-              className="mt-3 block w-full rounded-lg bg-ink px-4 py-3 text-center text-sm font-semibold text-white"
+              className="mt-3 block w-full rounded-full bg-ink px-4 py-3 text-center text-sm font-bold text-white"
             >
               Get in touch
             </button>

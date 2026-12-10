@@ -225,7 +225,7 @@ export function SpendDecay({
       {/* what you were billed, and what is left of it */}
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
-          <p className="text-[10.5px] font-semibold text-ink-4">
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink-4">
             Billed in July
           </p>
           <p className="tabular mt-1 text-[1.6rem] font-extrabold tracking-tight text-ink">
@@ -233,7 +233,7 @@ export function SpendDecay({
           </p>
         </div>
         <div className="text-right">
-          <p className="text-[10.5px] font-semibold text-ink-4">
+          <p className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink-4">
             <span ref={day}>day {DAYS}</span> &middot; still standing
           </p>
           <p
@@ -268,7 +268,7 @@ export function SpendDecay({
           ))}
         </svg>
 
-        <span className="pointer-events-none absolute right-3 top-2.5 text-[10.5px] font-semibold text-ink-4">
+        <span className="pointer-events-none absolute right-3 top-2.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-ink-4">
           rewritten or abandoned
         </span>
 

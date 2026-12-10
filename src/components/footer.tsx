@@ -42,7 +42,7 @@ export function Footer() {
 
           {COLUMNS.map((c) => (
             <div key={c.h}>
-              <h3 className="text-[12.5px] font-semibold text-white/40">
+              <h3 className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
                 {c.h}
               </h3>
               <ul className="mt-4 flex flex-col gap-2.5">

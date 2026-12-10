@@ -139,7 +139,7 @@ export function Signal({
         <div>
           <div className="flex items-center gap-2.5">
             <span className="h-2 w-2 rounded-full" style={{ background: band }} />
-            <span className="text-[12.5px] font-semibold text-ink-4">
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink-4">
               {eyebrow}
             </span>
           </div>
@@ -275,7 +275,7 @@ export function ProductCta({ line }: { line: string }) {
                 Get in touch
               </Link>
               <Link
-                href="/#products"
+                href="/#model"
                 className="rounded-full border border-white/25 px-6 py-3 text-[14px] font-bold text-white transition-colors hover:bg-white/10"
               >
                 See what we build
