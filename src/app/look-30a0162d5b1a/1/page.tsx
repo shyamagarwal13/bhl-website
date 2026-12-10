@@ -35,11 +35,8 @@ export default function One() {
       <section className="px-5 pt-[6vh] sm:px-6 sm:pt-[5vh]">
         <div className="rise relative h-[50vh] min-h-[420px] overflow-hidden bg-[#ff4f00]" style={{ ["--d" as string]: "220ms" }}>
           <Strings className="absolute inset-0 h-full w-full cursor-crosshair touch-none" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 grid grid-cols-12 items-end gap-6 p-5 text-white sm:p-7">
-            <p className="col-span-12 max-w-[26rem] text-[17px] leading-snug sm:col-span-6 sm:text-[19px]">
-              Software is now built by fleets of AI agents. Behold decides where that spend goes, and proves what it returns.
-            </p>
-            <div className="pointer-events-auto col-span-12 sm:col-span-6 sm:text-right">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end p-5 sm:p-7">
+            <div className="pointer-events-auto">
               <BookCall variant="on-color" />
             </div>
           </div>
