@@ -23,11 +23,12 @@ export default function One() {
 
       <section className="px-5 pt-[9vh] sm:px-6 sm:pt-[11vh]">
         <h1
-          className="rise max-w-[22ch] text-[clamp(2.6rem,6vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.045em] sm:indent-[26%] lg:max-w-none lg:pr-[14%]"
+          className="rise mx-auto max-w-[22ch] text-center text-[clamp(2.6rem,6vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-balance lg:max-w-none"
           style={{ ["--d" as string]: "80ms" }}
         >
-          The control layer <br className="hidden sm:block" />
-          for AI&nbsp;spend in software factories.
+          The control layer for <span className="text-[#ff4f00]">AI&nbsp;spend</span>{" "}
+          <br className="hidden lg:block" />
+          in software factories.
         </h1>
       </section>
 
