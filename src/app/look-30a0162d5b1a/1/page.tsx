@@ -1,6 +1,6 @@
 import { Logomark } from "@/components/brand";
 import { BookCall } from "@/components/book-call";
-import { CarnegieMellonMark, GoogleMark, MicrosoftMark, StanfordMark } from "@/components/logos";
+import { CarnegieMellonUniversityMark, GoogleMark, MicrosoftMark, StanfordMark } from "@/components/logos";
 import { Strings } from "@/components/strings";
 
 /*
@@ -36,8 +36,8 @@ export default function One() {
         <p className="text-center text-[15px] text-black/50 sm:text-[16px]">
           From scientists and engineers at the world&rsquo;s best organizations
         </p>
-        <ul className="mx-auto mt-5 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6 text-[#0b0b0c]/80 sm:mt-5 sm:gap-x-16">
-          <li><CarnegieMellonMark height={30} className="h-[22px] w-auto sm:h-[30px]" /></li>
+        <ul className="mx-auto mt-5 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6 text-black sm:mt-5 sm:gap-x-16">
+          <li><CarnegieMellonUniversityMark height={24} className="h-[17px] w-auto sm:h-[24px]" /></li>
           <li><StanfordMark height={27} className="h-[20px] w-auto sm:h-[27px]" /></li>
           <li><GoogleMark height={32} className="h-[24px] w-auto sm:h-[32px]" /></li>
           <li><MicrosoftMark height={30} className="h-[22px] w-auto sm:h-[30px]" /></li>
