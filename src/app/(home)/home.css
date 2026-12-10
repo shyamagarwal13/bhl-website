@@ -1,0 +1,42 @@
+/* Styles for the unlisted preview pages only. */
+.pv { font-family: var(--font-pv-sans), system-ui, sans-serif; }
+
+/* The site sets an unlayered border colour on every element, which beats Tailwind's
+   utilities; restore the borders these pages ask for. */
+.pv .border-white\/10 { border-color: rgb(255 255 255 / 0.1); }
+.pv .border-white\/15 { border-color: rgb(255 255 255 / 0.15); }
+.pv .border-black\/10 { border-color: rgb(0 0 0 / 0.1); }
+.pv .divide-black\/10 > * + * { border-color: rgb(0 0 0 / 0.1); }
+.pv .border-\[\#d6d6d2\] { border-color: #d6d6d2; }
+
+.pv .rise {
+  opacity: 0;
+  transform: translateY(14px);
+  filter: blur(6px);
+  animation: pv-rise 1100ms cubic-bezier(0.2, 0.7, 0.1, 1) forwards;
+  animation-delay: calc(var(--d, 0ms) + 150ms);
+}
+@keyframes pv-rise { to { opacity: 1; transform: none; filter: none; } }
+
+.pv .pulse { animation: pv-pulse 2.4s ease-out infinite; }
+@keyframes pv-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(232, 137, 58, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 9px rgba(232, 137, 58, 0); }
+}
+
+.pv .aurora-1 { animation: pv-drift1 18s ease-in-out infinite alternate; }
+.pv .aurora-2 { animation: pv-drift2 24s ease-in-out infinite alternate; }
+@keyframes pv-drift1 { to { transform: translate(-44%, -56%) scale(1.12); } }
+@keyframes pv-drift2 { to { transform: translate(-58%, -44%) scale(0.92); } }
+
+.pv .grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.pv .dial-spin { transform-origin: 0 0; animation: pv-spin 140s linear infinite; }
+@keyframes pv-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pv .rise { animation: none; opacity: 1; transform: none; filter: none; }
+  .pv .pulse, .pv .aurora-1, .pv .aurora-2, .pv .dial-spin { animation: none; }
+}

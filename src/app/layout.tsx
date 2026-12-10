@@ -46,7 +46,7 @@ const mono = JetBrains_Mono({
 
 const title = "Behold: the control layer for AI spend in software factories";
 const description =
-  "Today's tools show what changed, not why. Behold traces the mechanism behind every number, fitted to your company's own data, and tells you which AI spend pays off and what to do next. Built by Carnegie Mellon researchers.";
+  "Behold Labs is building the control layer for AI spend in software factories. From scientists and engineers at Carnegie Mellon, Stanford, Google and Microsoft.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://beholdlabs.dev"),
@@ -55,17 +55,6 @@ export const metadata: Metadata = {
     template: "%s · Behold",
   },
   description,
-  keywords: [
-    "AI impact measurement",
-    "engineering intelligence",
-    "AI coding ROI",
-    "AI code quality",
-    "developer productivity",
-    "AI spend monitoring",
-    "agent observability",
-    "model routing",
-    "software engineering metrics",
-  ],
   openGraph: {
     title,
     description,
