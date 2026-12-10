@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Caveat, Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { ContactProvider } from "@/components/contact";
 import "./globals.css";
 
@@ -28,12 +28,11 @@ const sans = Inter({
   display: "swap",
 });
 
-// Margin notes only — the one voice on the page that isn't the company talking.
-// Used sparingly; a handwriting face doing real work reads as a greetings card.
-const hand = Caveat({
-  variable: "--font-hand-face",
+// Only for the Stanford wordmark in the affiliations row.
+const wordmarkSerif = Source_Serif_4({
+  variable: "--font-wordmark-serif",
   subsets: ["latin"],
-  weight: ["600"],
+  weight: "600",
   display: "swap",
 });
 
@@ -44,9 +43,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Behold: the control layer for AI spend in software factories";
+const title = "Behold Labs: the control layer for AI spend in software factories";
 const description =
-  "Today's tools show what changed, not why. Behold traces the mechanism behind every number, fitted to your company's own data, and tells you which AI spend pays off and what to do next. Built by Carnegie Mellon researchers.";
+  "The control layer for AI spend in software factories. Built by researchers and engineers from Carnegie Mellon, Stanford, Google and Microsoft. In private preview.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://beholdlabs.dev"),
@@ -81,9 +80,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${sans.variable} ${display.variable} ${mono.variable} ${hand.variable}`}
+      className={`${sans.variable} ${display.variable} ${mono.variable} ${wordmarkSerif.variable}`}
     >
-      <body className="min-h-screen">
+      <body className="min-h-screen bg-[#07080a]">
         {/* holds the single contact dialog, so the nav can open it without a pill */}
         <ContactProvider>{children}</ContactProvider>
       </body>

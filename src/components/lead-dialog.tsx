@@ -204,8 +204,13 @@ export function LeadDialog({ open, email, locked, onClose }: Props) {
         ) : (
           <>
             <h2 id={`${uid}-dialog-title`} className="h2 text-balance text-[1.6rem] sm:text-[1.9rem]">
-              Tell us a little more.
+              {locked ? "Tell us a little more." : "Book a call with us."}
             </h2>
+            {!locked && (
+              <p className="mt-3 max-w-md text-[14.5px] leading-relaxed text-ink-3">
+                Leave your details and we&apos;ll be in touch to find a time.
+              </p>
+            )}
             {/* only true when a pill already banked the address; from the nav there is
                 nothing on the list yet and the line would be a lie */}
             {locked && (
