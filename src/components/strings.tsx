@@ -14,17 +14,20 @@ import { useEffect, useRef } from "react";
 
 const N = 64;
 
-type Thread = { y0: number; x0: number; y1: number; c: number; ph: number; sp: number };
+type Thread = { y0: number; x0: number; y1: number; c: number; ph: number; sp: number; kick: number };
 
 export function Strings({
   className = "",
   interactive = true,
   contained = false,
+  messy = false,
 }: {
   className?: string;
   interactive?: boolean;
   /** Left threads start as a tangled cloud mid-left and fade in, instead of entering from the full edge. */
   contained?: boolean;
+  /** Left threads start across the full height and cross each other more. */
+  messy?: boolean;
 }) {
   const ref = useRef<SVGSVGElement>(null);
 
@@ -35,12 +38,13 @@ export function Strings({
     let seed = 7;
     const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
     const threads: Thread[] = paths.map((_, i) => ({
-      y0: contained ? 300 + (rnd() * 2 - 1) * (60 + rnd() * 110) : 20 + rnd() * 360,
+      y0: contained ? 300 + (rnd() * 2 - 1) * (60 + rnd() * 110) : messy ? 300 + (rnd() * 2 - 1) * 280 : 20 + rnd() * 360,
       x0: contained ? -10 + rnd() * 300 : -10,
       y1: contained ? (i / (N - 1)) * 360 + 120 : (i / (N - 1)) * 560 + 20,
       c: 0.25 + rnd() * 0.5,
       ph: rnd() * Math.PI * 2,
       sp: 0.4 + rnd() * 0.6,
+      kick: (rnd() * 2 - 1) * 170,
     }));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
@@ -106,6 +110,18 @@ export function Strings({
           paths[i]!.setAttribute("d", dc);
           return;
         }
+        if (messy) {
+          // each thread is pushed up or down before it turns toward the waist, so neighbours cross
+          const n1 = Math.sin(t * 0.45 * th.sp + th.ph) + 0.5 * Math.sin(t * 1.1 * th.sp + th.ph * 2.1);
+          const c1y = th.y0 + th.kick + n1 * 45 * (1 + energy);
+          const c1x = th.c * 560 + n1 * 30;
+          const dm =
+            `M -10 ${y0.toFixed(1)} ` +
+            `C ${c1x.toFixed(1)} ${c1y.toFixed(1)}, ${(cx - 170).toFixed(1)} ${waist.toFixed(1)}, ${cx} ${waist.toFixed(1)} ` +
+            `C ${(cx + 200).toFixed(1)} ${waist.toFixed(1)}, ${(cx + 260 + wob * 10).toFixed(1)} ${th.y1.toFixed(1)}, 1210 ${th.y1.toFixed(1)}`;
+          paths[i]!.setAttribute("d", dm);
+          return;
+        }
         const d =
           `M -10 ${y0.toFixed(1)} ` +
           `C ${k.toFixed(1)} ${(y0 + wob * 30).toFixed(1)}, ${(cx - 160).toFixed(1)} ${waist.toFixed(1)}, ${cx} ${waist.toFixed(1)} ` +
@@ -121,7 +137,7 @@ export function Strings({
       svg.removeEventListener("pointerdown", onMove);
       svg.removeEventListener("pointerleave", onLeave);
     };
-  }, [interactive, contained]);
+  }, [interactive, contained, messy]);
 
   return (
     <svg ref={ref} viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" className={className} aria-hidden="true">
