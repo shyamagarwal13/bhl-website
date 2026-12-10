@@ -21,7 +21,7 @@ export default function One() {
         <BookCall variant="text" />
       </header>
 
-      <section className="px-5 pt-[9vh] sm:px-6 sm:pt-[11vh]">
+      <section className="px-5 pt-[6vh] sm:px-6 sm:pt-[5vh]">
         <h1
           className="rise mx-auto max-w-[22ch] text-center text-[clamp(2.6rem,6vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-balance lg:max-w-none"
           style={{ ["--d" as string]: "80ms" }}
@@ -32,7 +32,7 @@ export default function One() {
         </h1>
       </section>
 
-      <section className="px-5 pt-[7vh] sm:px-6">
+      <section className="px-5 pt-[6vh] sm:px-6 sm:pt-[5vh]">
         <div className="rise relative h-[50vh] min-h-[420px] overflow-hidden bg-[#ff4f00]" style={{ ["--d" as string]: "220ms" }}>
           <Strings className="absolute inset-0 h-full w-full cursor-crosshair touch-none" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 grid grid-cols-12 items-end gap-6 p-5 text-white sm:p-7">
@@ -46,15 +46,17 @@ export default function One() {
         </div>
       </section>
 
-      <footer className="grid grid-cols-12 items-center gap-x-6 gap-y-5 px-5 pb-7 pt-8 sm:px-6">
-        <span className="col-span-12 text-[15px] text-black/45 md:col-span-3">Built by people from</span>
-        <ul className="col-span-12 flex flex-wrap items-center gap-x-10 gap-y-4 text-[#0b0b0c]/75 md:col-span-7">
-          <li><CarnegieMellonMark height={20} className="h-[16px] w-auto sm:h-[20px]" /></li>
-          <li><StanfordMark height={18} className="h-[14px] w-auto sm:h-[18px]" /></li>
-          <li><GoogleMark height={21} className="h-[17px] w-auto sm:h-[21px]" /></li>
-          <li><MicrosoftMark height={20} className="h-[16px] w-auto sm:h-[20px]" /></li>
+      <footer className="px-5 pb-6 pt-9 sm:px-6 sm:pt-10">
+        <p className="text-center text-[15px] text-black/50 sm:text-[16px]">
+          From scientists and engineers at the world&rsquo;s best organizations
+        </p>
+        <ul className="mx-auto mt-6 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-6 text-[#0b0b0c]/80 sm:mt-7 sm:gap-x-16">
+          <li><CarnegieMellonMark height={30} className="h-[22px] w-auto sm:h-[30px]" /></li>
+          <li><StanfordMark height={27} className="h-[20px] w-auto sm:h-[27px]" /></li>
+          <li><GoogleMark height={32} className="h-[24px] w-auto sm:h-[32px]" /></li>
+          <li><MicrosoftMark height={30} className="h-[22px] w-auto sm:h-[30px]" /></li>
         </ul>
-        <span className="col-span-12 text-[15px] text-black/45 md:col-span-2 md:text-right">© 2026 Behold Labs</span>
+        <p className="mt-8 text-center text-[13px] text-black/40">© 2026 Behold Labs</p>
       </footer>
     </main>
   );
