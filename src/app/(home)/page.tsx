@@ -4,8 +4,9 @@ import { CarnegieMellonMark, GoogleMark, MicrosoftMark, StanfordMark } from "@/c
 import { Strings } from "@/components/strings";
 
 /*
- * Home: one statement, who built it, and one image. Disordered threads (spend arriving from many
- * agents) pass through a single point and leave in order; the point follows the pointer.
+ * Home (preview 14): the headline, who built it, and one image. Disordered threads (spend arriving
+ * from many agents) pass through a single point and leave in order; the point follows the pointer.
+ * The spend line sits in the panel, and the threads fade out behind it so they never cross the text.
  */
 
 export default function Home() {
@@ -25,9 +26,8 @@ export default function Home() {
           className="rise mx-auto max-w-[22ch] text-center text-[clamp(2.6rem,6vw,6.25rem)] font-medium leading-[0.98] tracking-[-0.045em] text-balance lg:max-w-none"
           style={{ ["--d" as string]: "80ms" }}
         >
-          The control layer for <span className="text-[#2b7a66]">AI&nbsp;spend</span>{" "}
-          <br className="hidden lg:block" />
-          in software factories.
+          The improvement engine for <br className="hidden lg:block" />
+          <span className="text-[#2b7a66]">human&nbsp;+&nbsp;agent</span> engineering teams.
         </h1>
       </section>
 
@@ -46,7 +46,15 @@ export default function Home() {
       <section className="px-5 pt-[5vh] sm:px-6 sm:pt-[5vh]">
         <div className="rise relative h-[50vh] min-h-[420px] overflow-hidden bg-[#2b7a66]" style={{ ["--d" as string]: "220ms" }}>
           <Strings messy className="absolute inset-0 h-full w-full cursor-crosshair touch-none" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end p-5 sm:p-7">
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{ background: "radial-gradient(ellipse 55% 60% at 0% 100%, #2b7a66 45%, rgba(43,122,102,0.85) 60%, rgba(43,122,102,0) 100%)" }}
+            aria-hidden="true"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex flex-col items-start gap-4 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-7">
+            <p className="max-w-[18ch] text-[clamp(1.5rem,2.6vw,2.4rem)] font-medium leading-[1.05] tracking-[-0.03em] text-white">
+              Know what your AI spend actually does.
+            </p>
             <div className="pointer-events-auto">
               <BookCall variant="on-color" />
             </div>

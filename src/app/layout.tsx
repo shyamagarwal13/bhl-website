@@ -44,9 +44,9 @@ const mono = JetBrains_Mono({
   display: "swap",
 });
 
-const title = "Behold: the control layer for AI spend in software factories";
+const title = "Behold: the improvement engine for human + agent engineering teams";
 const description =
-  "Behold Labs is building the control layer for AI spend in software factories. From scientists and engineers at Carnegie Mellon, Stanford, Google and Microsoft.";
+  "Behold Labs is building the improvement engine for human + agent engineering teams. Know what your AI spend actually does. From scientists and engineers at Carnegie Mellon, Stanford, Google and Microsoft.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://beholdlabs.dev"),
